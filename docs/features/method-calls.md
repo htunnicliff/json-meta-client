@@ -53,11 +53,12 @@ fills it in from the capability that owns the method, such as `contacts` for
 2. Otherwise, the only account whose `accountCapabilities` list that URN.
 
 If no account lists the URN, the call is sent without `accountId`, and the
-server decides how to answer it. If several accounts list it and the session
-names no primary account, the client can't choose: only that call rejects
-with `ConfigurationError`, whose message names the method and the URN. The
-call is left out of the request, and the rest of the batch still goes ahead.
-Pass `accountId` to choose an account yourself.
+server decides how to answer it.
+
+If several accounts list it and the session names no primary account, the client
+can't choose: only that call rejects with `ConfigurationError`, whose message
+names the method and the URN. The call is left out of the request, and the rest
+of the batch still goes ahead. Pass `accountId` to choose an account yourself.
 
 An `accountId` you pass is always kept, and it can be a result reference.
 Calls in one batch can also target different accounts: the primary accounts
@@ -321,11 +322,12 @@ void client.api.EmailSubmission.set({
 });
 ```
 
-`createdRef()` exists only on `/set` calls. The creation ID is checked
-against the keys of `create`, both in the types and at runtime. The server
-only knows a creation ID while it processes the request that creates it, so
-the call that uses the reference must be in the same batch. Call
-`createdRef()` before awaiting the `/set` call, and make the calls that use
+`createdRef()` exists only on `/set` calls. The creation ID is checked against
+the keys of `create`, both in the types and at runtime. The server only knows a
+creation ID while it processes the request that creates it, so the call that
+uses the reference must be in the same batch.
+
+Call `createdRef()` before awaiting the `/set` call, and make the calls that use
 it before awaiting anything else. The
 [Send an email](../examples.md#send-an-email) example puts this together.
 
