@@ -39,15 +39,15 @@ With the default HTTP transport, the client connects to the session's
 stays open. It subscribes to every type (`types: "*"`) and keeps the
 connection open after each change (`closeafter: "no"`).
 
-The client reads the stream itself. It reconnects when the stream ends or
-the network fails, sending `Last-Event-ID` when the server gave events an
-`id`. It waits the server's `retry` time (2 seconds by default) before
-reconnecting, and backs off, with jitter, after failures in a row. If
-nothing arrives for two ping intervals, the client treats the connection
-as dead and reconnects. If the server refuses the connection, with an HTTP
-error or a response that isn't an event stream, the client reports a
-`StateChangeError` and stops. Every failure reaches your handler as a
-`StateChangeError`.
+The client reads the stream itself. It reconnects when the stream ends or the
+network fails, sending `Last-Event-ID` when the server gave events an `id`. It
+waits the server's `retry` time (2 seconds by default) before reconnecting, and
+backs off, with jitter, after failures in a row. If nothing arrives for two ping
+intervals, the client treats the connection as dead and reconnects.
+
+If the server refuses the connection, with an HTTP error or a response that
+isn't an event stream, the client reports a `StateChangeError` and stops. Every
+failure reaches your handler as a `StateChangeError`.
 
 ::: note
 The client reads the stream with `fetch` instead of the browser's built-in

@@ -120,23 +120,26 @@ resulting headers to `createWebSocket`. What happens next depends on the
 
 When the session's WebSocket capability sets `supportsPush`,
 [`onStateChange`](../features/events.md) uses the same socket: the transport
-sends `WebSocketPushEnable` for every data type and delivers each
-`StateChange` to your handlers. `onStateChange` resolves once the socket is
-open and push is enabled on it. RFC 8887 has no acknowledgment for
-`WebSocketPushEnable`, so a change another client makes right after
-`onStateChange` resolves can still be missed. A change sent over the same
-client's socket afterward is not.
+sends `WebSocketPushEnable` for every data type and delivers each `StateChange`
+to your handlers. `onStateChange` resolves once the socket is open and push is
+enabled on it.
+
+RFC 8887 has no acknowledgment for `WebSocketPushEnable`, so a change another
+client makes right after `onStateChange` resolves can still be missed. A change
+sent over the same client's socket afterward is not.
 
 While anyone is subscribed, the socket stays open past the idle timeout. RFC
 8887 has no ping, so the transport sends a `Core/echo` heartbeat every
-`heartbeatSeconds` (default `30`) to notice a socket that has silently died,
-as after a laptop sleeps. Heartbeats don't run the JMAP hooks. When the socket
-drops or misses a heartbeat, handlers receive a `StateChangeError`, and the
-transport reconnects and resumes from the last `pushState` the server sent.
-The wait between attempts doubles from one second up to 30 seconds, and
-resets only once a new socket receives a message, so a server that accepts
-sockets and then closes them is retried less and less often. `pingSeconds`
-applies only to the event stream.
+`heartbeatSeconds` (default `30`) to notice a socket that has silently died, as
+after a laptop sleeps. Heartbeats don't run the JMAP hooks.
+
+When the socket drops or misses a heartbeat, handlers receive a
+`StateChangeError`, and the transport reconnects and resumes from the last
+`pushState` the server sent. The wait between attempts doubles from one second
+up to 30 seconds, and resets only once a new socket receives a message, so a
+server that accepts sockets and then closes them is retried less and less often.
+
+`pingSeconds` applies only to the event stream.
 
 When the server doesn't support push, state changes come from the event
 stream, as with HTTP.

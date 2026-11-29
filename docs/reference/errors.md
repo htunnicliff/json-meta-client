@@ -209,12 +209,13 @@ A fallback for an error the library can't classify.
 
 ## Errors not wrapped by the library
 
-Not every error is a `JsonMetaError`. Errors from your own code, such as a
-hook, and some errors from the platform, such as a `SyntaxError` for a
-session or upload response that isn't valid JSON, can reach you as they are. A mistake in how
-a method is called, such as an invalid argument, may also throw a standard
-`TypeError` or `RangeError` at the call site. Use `isJsonMetaError()` to tell
-the library's errors apart, and refer to
+Not every error is a `JsonMetaError`. Errors from your own code, such as a hook,
+and some errors from the platform, such as a `SyntaxError` for a session or
+upload response that isn't valid JSON, can reach you as they are. A mistake in
+how a method is called, such as an invalid argument, may also throw a standard
+`TypeError` or `RangeError` at the call site.
+
+Use `isJsonMetaError()` to tell the library's errors apart, and refer to
 [Errors in hooks](../advanced/hooks.md#errors-in-hooks) for errors thrown by
 hooks.
 
