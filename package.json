@@ -72,6 +72,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.2",
     "@cspell/dict-fr-fr": "^2.3.2",
+    "@cspell/dict-nl-nl": "^2.4.2",
     "@lezer/highlight": "1.2.5",
     "@types/node": "26.6.11",
     "@types/ws": "8.18.2",

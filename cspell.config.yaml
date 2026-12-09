@@ -55,18 +55,49 @@ ignorePaths:
   - dist/
 import:
   - "@cspell/dict-fr-fr/cspell-ext.json"
+  - "@cspell/dict-nl-nl/cspell-ext.json"
 overrides:
-  # The French translation of the docs, and the components and settings
-  # that hold its interface text, mix French with English identifiers.
+  # The translations of the docs, and the settings that hold their interface
+  # text, mix the translated language with English identifiers.
   - filename:
       - "docs/fr/**"
       - "docs/.vitepress/locales/fr.ts"
+    language: en,fr
+  - filename:
+      - "docs/nl/**"
+      - "docs/.vitepress/locales/nl.ts"
+    language: en,nl
+    # Dutch forms of technical verbs and compounds the dictionary lacks
+    # cspell:disable
+    words:
+      - batcht
+      - eigenschapsnaam
+      - eigenschapspad
+      - escapet
+      - geauthenticeerd
+      - geauthenticeerde
+      - gecachete
+      - geëscapet
+      - geëscapete
+      - geparset
+      - geparste
+      - geserialiseerd
+    # cspell:enable
+  # Components with interface text in every language
+  - filename:
       - "docs/.vitepress/theme/HomeRequest.vue"
       - "docs/reference/CapabilityTable.vue"
-    language: en,fr
+    language: en,fr,nl
 languageSettings:
-  # The French dictionary turns on case-sensitive checking, which would
-  # reject the lowercase forms of the project's words, such as `jmap` in URNs.
+  # The French and Dutch dictionaries turn on case-sensitive checking, which
+  # would reject the lowercase forms of the project's words, such as `jmap`
+  # in URNs.
   - languageId: "*"
     locale: fr
     caseSensitive: false
+  # Dutch joins words into compounds, which the dictionary can't list one by
+  # one.
+  - languageId: "*"
+    locale: nl
+    caseSensitive: false
+    allowCompoundWords: true

@@ -40,14 +40,16 @@ internal refactors, and tooling changes don't need a changeset.
 ## Documentation
 
 The documentation site lives in [`docs/`](./docs). English pages are at its
-root, and the French translation mirrors them under [`docs/fr/`](./docs/fr),
-with its navigation and interface text in
-[`docs/.vitepress/locales/fr.ts`](./docs/.vitepress/locales/fr.ts).
+root, and each translation mirrors them in a folder of its own: French under
+[`docs/fr/`](./docs/fr) and Dutch under [`docs/nl/`](./docs/nl). Each
+translation's navigation and interface text is in
+[`docs/.vitepress/locales/`](./docs/.vitepress/locales), in a file named
+after its language, such as `fr.ts`.
 
-When you change an English page, make the same change to its French
-counterpart, or say in the pull request that the translation needs updating.
-Keep code examples identical between the two, apart from comments and
-strings shown to people. Run `pnpm docs:build` to check the site.
+When you change an English page, make the same change to each translation,
+or say in the pull request which translations need updating. Keep code
+examples identical across languages, apart from comments and strings shown
+to people. Run `pnpm docs:build` to check the site.
 
 ## Pull requests
 

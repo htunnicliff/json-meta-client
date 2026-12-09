@@ -13,7 +13,18 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
   .filter(([, account]) => account === null)
   .map(([method]) => method);
 
-const labels = {
+interface Labels {
+  specification: string;
+  alsoSends: string;
+  extends: string;
+  noDefaultAccount: string;
+  methods: string;
+  noMethods: string;
+  accountDetails: string;
+  sessionDetails: string;
+}
+
+const labels: Record<string, Labels> = {
   en: {
     specification: "Specification",
     alsoSends: "Also sends",
@@ -35,10 +46,22 @@ const labels = {
     accountDetails: "Détails du compte",
     sessionDetails: "Détails de la session",
   },
+  nl: {
+    specification: "Specificatie",
+    alsoSends: "Stuurt ook",
+    extends: "Breidt uit",
+    noDefaultAccount: "Geen standaardaccount",
+    methods: "Methoden",
+    noMethods:
+      "Geen. Voegt eigenschappen en filtervoorwaarden toe aan de methoden die ze uitbreidt.",
+    accountDetails: "Accountgegevens",
+    sessionDetails: "Sessiegegevens",
+  },
 };
 
 const { lang } = useData();
-const t = computed(() => (lang.value.startsWith("fr") ? labels.fr : labels.en));
+// `lang` is a tag such as `fr-FR`; its first subtag picks the labels
+const t = computed(() => labels[lang.value.split("-")[0]!] ?? labels.en!);
 </script>
 
 <template>

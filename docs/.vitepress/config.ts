@@ -4,6 +4,7 @@ import llmstxt from "vitepress-plugin-llms";
 
 import { en } from "./locales/en.ts";
 import { fr, frSearch } from "./locales/fr.ts";
+import { nl, nlSearch } from "./locales/nl.ts";
 import { playgroundHookPatch } from "./playground/hook-patch.ts";
 import { playgroundTypes } from "./playground/types-plugin.ts";
 import { llmsContent } from "./plugins/llms-content/index.ts";
@@ -14,10 +15,11 @@ export default defineConfig({
   title: "json-meta-client",
   lastUpdated: true,
   // Each locale sets its language, description, navigation, and theme text.
-  // English is the root locale; French pages live in `docs/fr/`.
+  // English is the root locale; translations live in `docs/<locale>/`.
   locales: {
     root: { label: "English", ...en },
     fr: { label: "Français", ...fr },
+    nl: { label: "Nederlands", ...nl },
   },
   cleanUrls: true,
   head: [["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]],
@@ -32,7 +34,7 @@ export default defineConfig({
     search: {
       provider: "local",
       options: {
-        locales: { fr: frSearch },
+        locales: { fr: frSearch, nl: nlSearch },
       },
     },
     lastUpdated: {
@@ -70,7 +72,7 @@ export default defineConfig({
         domain: "https://json-meta-client.dev",
         // The playground is interactive and has no useful text; snippets are
         // included by other pages. Translations repeat the English pages.
-        ignoreFiles: ["playground.md", "snippets/**", "fr/**"],
+        ignoreFiles: ["playground.md", "snippets/**", "fr/**", "nl/**"],
       }),
     ],
     // The playground's workers import the library, which loads

@@ -215,6 +215,9 @@ importers:
       '@cspell/dict-fr-fr':
         specifier: ^2.3.2
         version: 2.3.2
+      '@cspell/dict-nl-nl':
+        specifier: ^2.4.2
+        version: 2.4.2
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
@@ -603,6 +606,9 @@ packages:
 
   '@cspell/dict-monkeyc@1.1.2':
     resolution: {integrity: sha512-4VzwdSUVqyUVmAKAzMkVwVa7AkvSi1l1OHdQr58MWq4VR4NQDO8sVQSibd2PMxruXTkxJt9UwVQVHgaaVTiV1Q==}
+
+  '@cspell/dict-nl-nl@2.4.2':
+    resolution: {integrity: sha512-HkxSItJibsBB2N+YAP6V+RaC40yp8D2tLaI111NjQWxXV0MoecXBn/xK6DJqEsN+Ok3kB2dDK3EKdgjkK2gasQ==}
 
   '@cspell/dict-node@5.0.9':
     resolution: {integrity: sha512-hO+ga+uYZ/WA4OtiMEyKt5rDUlUyu3nXMf8KVEeqq2msYvAPdldKBGH7lGONg6R/rPhv53Rb+0Y1SLdoK1+7wQ==}
@@ -3668,6 +3674,8 @@ snapshots:
       '@cspell/dict-typescript': 3.2.3
 
   '@cspell/dict-monkeyc@1.1.2': {}
+
+  '@cspell/dict-nl-nl@2.4.2': {}
 
   '@cspell/dict-node@5.0.9': {}
 

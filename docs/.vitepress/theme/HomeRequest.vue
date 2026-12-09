@@ -4,7 +4,7 @@ import { computed } from "vue";
 
 import Example from "../../snippets/home-request.md";
 
-const text = {
+const text: Record<string, { heading: string; lede: string }> = {
   en: {
     heading: "Multiple calls in one request",
     lede: "Calls made together travel in a single JMAP request, without a round-trip.",
@@ -13,10 +13,15 @@ const text = {
     heading: "Plusieurs appels dans une seule requête",
     lede: "Les appels effectués ensemble partent dans une seule requête JMAP, sans aller-retour supplémentaire.",
   },
+  nl: {
+    heading: "Meerdere aanroepen in één verzoek",
+    lede: "Aanroepen die je samen doet, gaan in één JMAP-verzoek mee, zonder extra heen-en-weer.",
+  },
 };
 
 const { lang } = useData();
-const t = computed(() => (lang.value.startsWith("fr") ? text.fr : text.en));
+// `lang` is a tag such as `fr-FR`; its first subtag picks the text
+const t = computed(() => text[lang.value.split("-")[0]!] ?? text.en!);
 </script>
 
 <template>
