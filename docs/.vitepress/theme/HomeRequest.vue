@@ -1,12 +1,29 @@
 <script setup lang="ts">
+import { useData } from "vitepress";
+import { computed } from "vue";
+
 import Example from "../../snippets/home-request.md";
+
+const text = {
+  en: {
+    heading: "Multiple calls in one request",
+    lede: "Calls made together travel in a single JMAP request, without a round-trip.",
+  },
+  fr: {
+    heading: "Plusieurs appels dans une seule requête",
+    lede: "Les appels effectués ensemble partent dans une seule requête JMAP, sans aller-retour supplémentaire.",
+  },
+};
+
+const { lang } = useData();
+const t = computed(() => (lang.value.startsWith("fr") ? text.fr : text.en));
 </script>
 
 <template>
   <section class="home-request">
     <div class="container">
-      <h2 class="heading">Multiple calls in one request</h2>
-      <p class="lede">Calls made together travel in a single JMAP request, without a round-trip.</p>
+      <h2 class="heading">{{ t.heading }}</h2>
+      <p class="lede">{{ t.lede }}</p>
       <div class="vp-doc">
         <Example />
       </div>

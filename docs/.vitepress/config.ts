@@ -2,6 +2,8 @@ import { defineConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 import llmstxt from "vitepress-plugin-llms";
 
+import { en } from "./locales/en.ts";
+import { fr, frSearch } from "./locales/fr.ts";
 import { playgroundHookPatch } from "./playground/hook-patch.ts";
 import { playgroundTypes } from "./playground/types-plugin.ts";
 import { llmsContent } from "./plugins/llms-content/index.ts";
@@ -10,9 +12,13 @@ import { playgroundLinks } from "./plugins/playground-links/index.ts";
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "json-meta-client",
-  description: "A JMAP client compatible with Node.js and the browser",
   lastUpdated: true,
-  lang: "en-US",
+  // Each locale sets its language, description, navigation, and theme text.
+  // English is the root locale; French pages live in `docs/fr/`.
+  locales: {
+    root: { label: "English", ...en },
+    fr: { label: "Français", ...fr },
+  },
   cleanUrls: true,
   head: [["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }]],
   // Snippets are included by other pages, not published on their own.
@@ -25,6 +31,9 @@ export default defineConfig({
     externalLinkIcon: true,
     search: {
       provider: "local",
+      options: {
+        locales: { fr: frSearch },
+      },
     },
     lastUpdated: {
       formatOptions: {
@@ -36,62 +45,12 @@ export default defineConfig({
     editLink: {
       pattern: "https://github.com/htunnicliff/json-meta-client/edit/main/docs/:path",
     },
-    // https://vitepress.dev/reference/default-theme-config
-    nav: [
-      { text: "Getting Started", link: "/getting-started" },
-      { text: "API Reference", link: "/reference/api" },
-      { text: "Playground", link: "/playground" },
-    ],
-    sidebar: [
-      {
-        text: "Getting Started",
-        items: [
-          { text: "Introduction", link: "/getting-started" },
-          { text: "Testing", link: "/testing" },
-          { text: "Examples", link: "/examples" },
-          { text: "Migrating from jmap-jam", link: "/migrating-from-jmap-jam" },
-        ],
-      },
-      {
-        text: "Features",
-        items: [
-          { text: "Method Calls", link: "/features/method-calls" },
-          { text: "Capabilities", link: "/features/capabilities" },
-          { text: "Events", link: "/features/events" },
-          { text: "Blobs", link: "/features/blobs" },
-        ],
-      },
-      {
-        text: "Reference",
-        items: [
-          { text: "API", link: "/reference/api" },
-          { text: "Capabilities", link: "/reference/capabilities" },
-          { text: "Errors", link: "/reference/errors" },
-          { text: "Types", link: "/reference/types" },
-          { text: "RFCs", link: "/reference/rfcs" },
-          { text: "Versioning", link: "/reference/versioning" },
-        ],
-      },
-      {
-        text: "Advanced",
-        items: [
-          { text: "Batching", link: "/advanced/batching" },
-          { text: "Hooks", link: "/advanced/hooks" },
-          { text: "Transports", link: "/advanced/transports" },
-          { text: "Extending", link: "/advanced/extending" },
-        ],
-      },
-    ],
     socialLinks: [
       {
         icon: "github",
         link: "https://github.com/htunnicliff/json-meta-client",
       },
     ],
-    footer: {
-      message: "Released under the MPL-2.0 License.",
-      copyright: "Copyright © 2026-present Hunter Tunnicliff",
-    },
   },
   markdown: {
     config(md) {
@@ -110,8 +69,8 @@ export default defineConfig({
       llmstxt({
         domain: "https://json-meta-client.dev",
         // The playground is interactive and has no useful text; snippets are
-        // included by other pages.
-        ignoreFiles: ["playground.md", "snippets/**"],
+        // included by other pages. Translations repeat the English pages.
+        ignoreFiles: ["playground.md", "snippets/**", "fr/**"],
       }),
     ],
     // The playground's workers import the library, which loads

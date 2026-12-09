@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useData } from "vitepress";
+import { computed } from "vue";
+
 import type { BuiltInCapability } from "./capabilities.data.ts";
 
 const { capability } = defineProps<{ capability: BuiltInCapability }>();
@@ -9,6 +12,33 @@ const entities = capability.entities.toSorted();
 const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
   .filter(([, account]) => account === null)
   .map(([method]) => method);
+
+const labels = {
+  en: {
+    specification: "Specification",
+    alsoSends: "Also sends",
+    extends: "Extends",
+    noDefaultAccount: "No default account",
+    methods: "Methods",
+    noMethods: "None. Adds properties and filter conditions to the methods it extends.",
+    accountDetails: "Account details",
+    sessionDetails: "Session details",
+  },
+  fr: {
+    specification: "Spécification",
+    alsoSends: "Envoie aussi",
+    extends: "Étend",
+    noDefaultAccount: "Sans compte par défaut",
+    methods: "Méthodes",
+    noMethods:
+      "Aucune. Ajoute des propriétés et des conditions de filtre aux méthodes qu'elle étend.",
+    accountDetails: "Détails du compte",
+    sessionDetails: "Détails de la session",
+  },
+};
+
+const { lang } = useData();
+const t = computed(() => (lang.value.startsWith("fr") ? labels.fr : labels.en));
 </script>
 
 <template>
@@ -21,7 +51,7 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr>
-        <td>Specification</td>
+        <td>{{ t.specification }}</td>
         <td>
           <a :href="capability.spec.url" target="_blank" rel="noreferrer">{{
             capability.spec.title
@@ -29,7 +59,7 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr v-if="capability.dependsOn">
-        <td>Also sends</td>
+        <td>{{ t.alsoSends }}</td>
         <td>
           <template v-for="(urn, index) in capability.dependsOn" :key="urn">
             <code>{{ urn }}</code>
@@ -38,13 +68,13 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr v-if="capability.extends">
-        <td>Extends</td>
+        <td>{{ t.extends }}</td>
         <td>
           <code>{{ capability.extends }}</code>
         </td>
       </tr>
       <tr v-if="withoutDefaultAccount.length > 0">
-        <td>No default account</td>
+        <td>{{ t.noDefaultAccount }}</td>
         <td>
           <template v-for="(method, index) in withoutDefaultAccount" :key="method">
             <code>{{ method }}</code>
@@ -53,10 +83,10 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr>
-        <td>Methods</td>
+        <td>{{ t.methods }}</td>
         <td>
           <template v-if="Object.keys(capability.methods).length === 0">
-            None. Adds properties and filter conditions to the methods it extends.
+            {{ t.noMethods }}
           </template>
           <template v-for="entity in entities" :key="entity">
             <div v-if="capability.methods[entity]">
@@ -70,7 +100,7 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr v-if="capability.accountDetails.length > 0">
-        <td>Account details</td>
+        <td>{{ t.accountDetails }}</td>
         <td>
           <div v-for="field in capability.accountDetails" :key="field.name">
             <code>{{ field.name }}{{ field.optional ? "?" : "" }}: {{ field.type }}</code>
@@ -78,7 +108,7 @@ const withoutDefaultAccount = Object.entries(capability.defaultAccount ?? {})
         </td>
       </tr>
       <tr v-if="capability.sessionDetails.length > 0">
-        <td>Session details</td>
+        <td>{{ t.sessionDetails }}</td>
         <td>
           <div v-for="field in capability.sessionDetails" :key="field.name">
             <code>{{ field.name }}{{ field.optional ? "?" : "" }}: {{ field.type }}</code>

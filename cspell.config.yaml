@@ -22,6 +22,7 @@ words:
   - mattpocock
   - mdnsent
   - microtask
+  - microtâche
   - microtasks
   - notjunk
   - npmx
@@ -43,6 +44,7 @@ words:
   - unstub
   - vacationresponse
   - valtown
+  - vitepress
   - wayfinder
   - Wayfinding
   - webpush
@@ -51,3 +53,20 @@ words:
 ignorePaths:
   - pnpm-lock.yaml
   - dist/
+import:
+  - "@cspell/dict-fr-fr/cspell-ext.json"
+overrides:
+  # The French translation of the docs, and the components and settings
+  # that hold its interface text, mix French with English identifiers.
+  - filename:
+      - "docs/fr/**"
+      - "docs/.vitepress/locales/fr.ts"
+      - "docs/.vitepress/theme/HomeRequest.vue"
+      - "docs/reference/CapabilityTable.vue"
+    language: en,fr
+languageSettings:
+  # The French dictionary turns on case-sensitive checking, which would
+  # reject the lowercase forms of the project's words, such as `jmap` in URNs.
+  - languageId: "*"
+    locale: fr
+    caseSensitive: false
