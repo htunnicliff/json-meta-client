@@ -1,3 +1,7 @@
+---
+sourceHash: 3b9aeaacce40c1bda70199b5ca4ab53fbac82877
+---
+
 # Versiebeheer
 
 json-meta-client volgt [semantic versioning](https://semver.org/lang/nl/)

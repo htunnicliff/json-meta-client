@@ -1,3 +1,7 @@
+---
+sourceHash: ba32197ccaa3528f3f5b3b78d8f37a211073a511
+---
+
 # Capabilities
 
 Deze pagina noemt elke capability die de client bij naam kent. Geef een naam

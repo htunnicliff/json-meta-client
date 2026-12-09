@@ -1,3 +1,7 @@
+---
+sourceHash: 52b7851a0183af3d80d58a942659211b5997ba1d
+---
+
 # Blobs
 
 In JMAP staan binaire gegevens, zoals bijlagen en ruwe berichten, in blobs.

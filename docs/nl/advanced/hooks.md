@@ -1,3 +1,7 @@
+---
+sourceHash: 7958a5a4f2f69db7df0649800f2695b41335f77c
+---
+
 # Hooks
 
 Met hooks kun je bekijken of veranderen wat de client verstuurt en ontvangt.

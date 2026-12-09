@@ -1,3 +1,7 @@
+---
+sourceHash: ba32197ccaa3528f3f5b3b78d8f37a211073a511
+---
+
 # Capacités
 
 Cette page liste toutes les capacités que le client connaît par leur nom.

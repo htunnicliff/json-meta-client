@@ -1,3 +1,7 @@
+---
+sourceHash: 0e3d2edc67c8c727ff5303029e052c5bf863c64c
+---
+
 # Introduction
 
 Merci d'essayer cette bibliothèque ! J'espère qu'elle rendra votre travail

@@ -1,3 +1,7 @@
+---
+sourceHash: 952fd9a7205b1d22298dae0934314b1b1df30385
+---
+
 # Voorbeelden
 
 Deze voorbeelden gebruiken de `client` die is geconfigureerd in

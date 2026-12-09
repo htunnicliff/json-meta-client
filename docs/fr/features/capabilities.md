@@ -1,3 +1,7 @@
+---
+sourceHash: b8bc374f16b03610a24bf78ff783ca4da4b57d6a
+---
+
 # Capacités
 
 ## Qu'est-ce qu'une capacité

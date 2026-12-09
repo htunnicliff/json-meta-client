@@ -58,6 +58,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:check": "pnpm build && node scripts/check-docs.mjs",
+    "docs:translations": "node scripts/check-translations.mjs",
     "package:check": "pnpm build && node scripts/check-package.mjs",
     "size:table": "node scripts/update-bundle-size.mjs"
   },

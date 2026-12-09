@@ -1,3 +1,7 @@
+---
+sourceHash: 38004e85774f8e452112835bc9454f143a39f5f3
+---
+
 # Types
 
 Chaque type de cette page est exporté depuis `json-meta-client` et peut être

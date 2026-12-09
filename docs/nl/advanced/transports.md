@@ -1,3 +1,7 @@
+---
+sourceHash: 73cb440c7188f071a0c19c3a223e65c6cfa7c767
+---
+
 # Transports
 
 Een transport brengt elke [batch](./batching.md) als één JMAP-verzoek naar de

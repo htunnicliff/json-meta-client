@@ -1,3 +1,7 @@
+---
+sourceHash: 336d548a2227cfa6298a304bf3af1fe2ded169ca
+---
+
 # Erreurs
 
 Chaque erreur créée par la bibliothèque étend `JsonMetaError`, qui étend

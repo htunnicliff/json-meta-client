@@ -83,8 +83,9 @@ overrides:
       - geparste
       - geserialiseerd
     # cspell:enable
-  # Components with interface text in every language
+  # Files with text in every language
   - filename:
+      - "TRANSLATING.md"
       - "docs/.vitepress/theme/HomeRequest.vue"
       - "docs/reference/CapabilityTable.vue"
     language: en,fr,nl

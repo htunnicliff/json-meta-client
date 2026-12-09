@@ -1,3 +1,7 @@
+---
+sourceHash: ab36abbd0e87e57d7e61df4477815962eafac324
+---
+
 # Uitbreiden
 
 De ingebouwde capabilities dekken de JMAP-standaarden, maar servers bieden vaak

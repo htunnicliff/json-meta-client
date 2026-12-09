@@ -1,3 +1,7 @@
+---
+sourceHash: 6078a843bf0d82380688d1dc747d8edb464bf568
+---
+
 # Testen
 
 Code die de client gebruikt, kun je testen zonder JMAP-server. De client doet

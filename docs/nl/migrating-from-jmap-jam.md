@@ -1,3 +1,7 @@
+---
+sourceHash: dee4bf0857d7c7c3ed40c31a26c8c80691388c53
+---
+
 # Overstappen van jmap-jam
 
 json-meta-client is de opvolger van

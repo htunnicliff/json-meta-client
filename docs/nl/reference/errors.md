@@ -1,3 +1,7 @@
+---
+sourceHash: 336d548a2227cfa6298a304bf3af1fe2ded169ca
+---
+
 # Fouten
 
 Elke fout die de bibliotheek aanmaakt, breidt `JsonMetaError` uit, dat zelf

@@ -1,3 +1,7 @@
+---
+sourceHash: 3b9aeaacce40c1bda70199b5ca4ab53fbac82877
+---
+
 # Gestion des versions
 
 json-meta-client suit la [gestion sémantique de version](https://semver.org/lang/fr/)

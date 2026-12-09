@@ -1,3 +1,7 @@
+---
+sourceHash: f27763c64a63f2d3959c9bd2e7eb343a6e84751c
+---
+
 # RFC
 
 Le client implémente ces spécifications JMAP. **Types** signifie que les

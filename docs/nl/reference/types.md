@@ -1,3 +1,7 @@
+---
+sourceHash: 38004e85774f8e452112835bc9454f143a39f5f3
+---
+
 # Types
 
 Elk type op deze pagina wordt geëxporteerd uit `json-meta-client` en kan worden

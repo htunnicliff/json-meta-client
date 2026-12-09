@@ -1,3 +1,7 @@
+---
+sourceHash: c5eb88cf6a7e6eb62b45062e690ecc15da0a5b38
+---
+
 # Regroupement
 
 JMAP permet à un client d'envoyer de nombreux appels de méthode dans une seule

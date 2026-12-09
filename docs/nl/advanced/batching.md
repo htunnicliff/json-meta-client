@@ -1,3 +1,7 @@
+---
+sourceHash: c5eb88cf6a7e6eb62b45062e690ecc15da0a5b38
+---
+
 # Batching
 
 Met JMAP kan een client veel methodeaanroepen in één HTTP-verzoek versturen.

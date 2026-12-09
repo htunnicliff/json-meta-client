@@ -1,3 +1,7 @@
+---
+sourceHash: ab36abbd0e87e57d7e61df4477815962eafac324
+---
+
 # Extensions
 
 Les capacités intégrées couvrent les standards JMAP, mais les serveurs en

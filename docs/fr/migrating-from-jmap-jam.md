@@ -1,3 +1,7 @@
+---
+sourceHash: dee4bf0857d7c7c3ed40c31a26c8c80691388c53
+---
+
 # Migrer depuis jmap-jam
 
 json-meta-client succède à
