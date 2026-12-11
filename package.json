@@ -91,7 +91,7 @@
     "rolldown": "1.4.0",
     "svgo": "4.1.0",
     "testcontainers": "12.2.2",
-    "tsdown": "0.23.8",
+    "tsdown": "0.23.9",
     "typescript": "6.0.3",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-group-icons": "1.8.2",
