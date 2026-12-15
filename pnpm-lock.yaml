@@ -243,8 +243,8 @@ importers:
         specifier: 15.0.7
         version: 15.0.7
       opentype.js:
-        specifier: 2.0.1
-        version: 2.0.1
+        specifier: 2.0.2
+        version: 2.0.2
       oxfmt:
         specifier: 0.82.0
         version: 0.82.0
@@ -2571,8 +2571,8 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  opentype.js@2.0.1:
-    resolution: {integrity: sha512-P4rQdJ4EY09DSqRk41cFK6Qo25bPVIZXOi23g4E9iJCTFXMsalX+QQfsaSepDAdGDmbO3LzYyF/ksiFDB9E+5Q==}
+  opentype.js@2.0.2:
+    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
     hasBin: true
 
   outvariant@1.4.3:
@@ -5400,7 +5400,7 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  opentype.js@2.0.1: {}
+  opentype.js@2.0.2: {}
 
   outvariant@1.4.3: {}
 
