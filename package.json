@@ -88,7 +88,7 @@
     "pkg-pr-new": "0.0.95",
     "prettier": "3.10.3",
     "publint": "0.3.25",
-    "rolldown": "1.4.0",
+    "rolldown": "1.5.1",
     "svgo": "4.1.0",
     "testcontainers": "12.2.3",
     "tsdown": "0.23.10",
