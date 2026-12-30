@@ -1,4 +1,4 @@
-import { describe, expectTypeOf, it } from "vitest";
+import { assertType, describe, expectTypeOf, it } from "vitest";
 
 import { blob, contacts, sieve, submission } from "../capabilities/index.ts";
 import { JsonMetaClient, defineCapability } from "../index.ts";
@@ -76,21 +76,21 @@ describe("session capability details", () => {
     expectTypeOf(sessionDetails).toEqualTypeOf<{ vendorVersion: string } | undefined>();
 
     // @ts-expect-error - A configured capability need not be supported by this account.
-    void accountDetails.mayUseVendorArchive;
+    assertType<unknown>(accountDetails.mayUseVendorArchive);
     // @ts-expect-error - A configured capability need not be supported by the server.
-    void sessionDetails.vendorVersion;
+    assertType<unknown>(sessionDetails.vendorVersion);
 
     if (accountDetails) {
       expectTypeOf(accountDetails.maxMailboxDepth).toEqualTypeOf<number | null>();
       expectTypeOf(accountDetails.mayUseVendorArchive).toBeBoolean();
       // @ts-expect-error - Only declared metadata fields are available.
-      void accountDetails.undeclaredVendorField;
+      assertType<unknown>(accountDetails.undeclaredVendorField);
     }
 
     if (sessionDetails) {
       expectTypeOf(sessionDetails.vendorVersion).toBeString();
       // @ts-expect-error - Only declared metadata fields are available.
-      void sessionDetails.undeclaredVendorField;
+      assertType<unknown>(sessionDetails.undeclaredVendorField);
     }
 
     expectTypeOf(session.capabilities["urn:example:other"]).toEqualTypeOf<object | undefined>();
@@ -201,12 +201,12 @@ describe("built-in RFC capability details", () => {
     const details = account.accountCapabilities[sieve.urn];
     if (details) {
       // @ts-expect-error - Sieve implementation is session metadata, not account metadata.
-      void details.implementation;
+      assertType<unknown>(details.implementation);
     }
     const implementation = session.capabilities[sieve.urn];
     if (implementation) {
       // @ts-expect-error - Script limits are account metadata, not session metadata.
-      void implementation.maxSizeScript;
+      assertType<unknown>(implementation.maxSizeScript);
     }
   });
 });
